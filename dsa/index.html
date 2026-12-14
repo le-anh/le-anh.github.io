@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DSA Animations</title>
+<meta name="claude:search" content="Light-themed catalog of data structure and algorithm animations: DSA concepts (Big-O, sorting, trees, graphs, DP) and coding interview problems. Includes a working step-by-step Quick Sort visualizer with C++ code. Similar to AlgoMaster animations.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f8fb;--card:#fff;--ink:#16213a;--mute:#5f6b82;--line:#dbe2ee;--acc:#2563eb;--bar:#b4c3dc;--pivot:#e0a100;--low:#0d9488;--done:#6d5bd0;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:auto;padding:22px 14px 50px}
+h1{font-size:30px;margin:0 0 4px}h2{font-size:18px;margin:0 0 2px}
+.sub{color:var(--mute);margin:0 0 14px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 13px}
+button{cursor:pointer}button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#q{width:100%;margin-bottom:14px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.grp p{margin:0 0 8px;color:var(--mute)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 14px;margin:0;padding:0;list-style:none}
+.items li{padding:3px 0;border-bottom:1px solid var(--line);display:flex;gap:8px}
+.items i{font-style:normal;color:var(--mute);min-width:22px}
+.items a{color:var(--acc);font-weight:600;text-decoration:none}
+.items a.soon{color:#3b4863;font-weight:500}
+.tag{margin-left:auto;font-size:12px;color:var(--mute)}
+.note{color:var(--mute);font-size:13px;margin:0}
+a.back{color:var(--acc);text-decoration:none}
+#viz section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#in{flex:1;min-width:160px}
+#bars{display:flex;align-items:flex-end;gap:4px;height:240px}
+.b{flex:1;min-width:0;text-align:center;font-size:12px;background:var(--bar);border-radius:4px 4px 0 0;position:relative;margin-bottom:20px;transition:height .25s}
+.b span{position:absolute;left:0;right:0;bottom:-20px}
+.out{opacity:.35}.low{background:var(--low)}.scan{background:var(--acc)}.pivot{background:var(--pivot)}.done{background:var(--done);opacity:1}
+.key i{display:inline-block;width:10px;height:10px;margin:0 4px 0 12px;border-radius:2px}
+#msg{min-height:3em;margin:10px 0}
+#seek{width:100%}
+pre{margin:0;overflow-x:auto;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}
+pre div{padding:0 8px;white-space:pre}pre .hl{background:#dbe7ff}
+#bs section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+#bsCells{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px}
+.c{min-width:44px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:6px 2px;background:#fff}
+.c b{display:block;font-size:16px}.c small{color:var(--mute);display:block}.c em{display:block;font-style:normal;font-size:12px;min-height:16px;color:var(--acc);font-weight:700}
+.c.dim{opacity:.3}.c.mid{border-color:var(--pivot);background:#fff6d6}.c.res{border-color:var(--low);background:#d5f3ee;opacity:1}
+#so section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+#soBars{display:flex;align-items:flex-end;gap:4px;height:240px}
+#cp section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.fr{border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin-bottom:4px;background:#fff}.fr.top{border-color:var(--pivot);background:#fff6d6}.fr small{color:var(--mute);margin-left:8px}
+.tr{display:flex;gap:8px;align-items:center;margin-bottom:6px}.tr>b{width:70px;font-size:12px;color:var(--mute)}.nodes{display:flex;flex:1;gap:4px}
+.nd{flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;text-align:center;padding:4px 1px;font-size:12px;background:#fff}.nd.on{border-color:var(--pivot);background:#fff6d6}.nd.ok{border-color:var(--low);background:#d5f3ee}
+.rc{font-size:12px;color:var(--mute);min-width:70px}
+</style>
+</head>
+<body>
+<main>
+<div id="home">
+<h1>DSA Animations</h1>
+<p class="sub">Visualize data structures, algorithms and interview problems step by step. Code samples use C++.</p>
+<div class="tabs"><button id="t1">DSA Concepts</button><button id="t2">DSA Problems</button></div>
+<input id="q" type="search" placeholder="Search topics…" aria-label="Search topics">
+<div id="list"></div>
+<p class="note">Every topic has its own page. Bold blue links have a working animation; gray links open a placeholder page for an animation that is not built yet.</p>
+</div>
+<div id="bs" hidden>
+<p><a class="back" href="#problems">&larr; DSA Problems</a> / Binary Search</p>
+<h1 id="bsT"></h1><p class="sub" id="bsD"></p>
+<section class="row"><label id="bsL1"></label><input id="bsI1" style="flex:1;min-width:160px"><label id="bsL2"></label><input id="bsI2" style="width:90px"><button id="bsLoad">Run</button></section>
+<section><div id="bsCells"></div><p id="bsMsg" aria-live="polite" style="min-height:3em"></p>
+<input type="range" id="bsSeek" min="0" value="0" aria-label="Step" style="width:100%">
+<div class="row"><button id="bsPrev">Back</button><button id="bsPlay">Play</button><button id="bsNext">Next</button><select id="bsSpd" aria-label="Speed"><option value="1300">Slow</option><option value="700" selected>Normal</option><option value="300">Fast</option></select><span id="bsCount"></span></div></section>
+<section><pre id="bsCode"></pre></section>
+<section><p class="note" id="bsC"></p></section>
+<p class="note" id="bsNav"></p>
+</div>
+<div id="so" hidden>
+<p><a class="back" href="#problems">&larr; DSA Problems</a> / Sorting</p>
+<h1 id="soT"></h1><p class="sub" id="soD"></p>
+<section class="row"><label for="soI">Array:</label><input id="soI" style="flex:1;min-width:160px"><button id="soLoad">Run</button><button id="soRand">Random</button></section>
+<section><div id="soBars"></div>
+<div class="key"><i style="background:var(--acc)"></i>Comparing<i style="background:var(--pivot)"></i>Key, minimum or write position<i style="background:var(--low)"></i>Sorted prefix or gap group<i style="background:var(--done)"></i>Final position</div>
+<p id="soMsg" aria-live="polite" style="min-height:3em;margin:10px 0"></p>
+<input type="range" id="soSeek" min="0" value="0" aria-label="Step" style="width:100%">
+<div class="row"><button id="soPrev">Back</button><button id="soPlay">Play</button><button id="soNext">Next</button><select id="soSpd" aria-label="Speed"><option value="1200">Slow</option><option value="600" selected>Normal</option><option value="200">Fast</option></select><span id="soCount"></span></div></section>
+<section><pre id="soCode"></pre></section>
+<section><p class="note" id="soC"></p></section>
+<p class="note" id="soNav"></p>
+</div>
+<div id="cp" hidden>
+<p><a class="back" href="#concepts">&larr; DSA Concepts</a> / Fundamentals</p>
+<h1 id="cpT"></h1><p class="sub" id="cpD"></p>
+<section class="row" id="cpIn"><label for="cpI" id="cpL"></label><input id="cpI" style="flex:1;min-width:140px"><button id="cpLoad">Run</button></section>
+<section><div id="cpView" style="min-height:200px"></div><p id="cpMsg" aria-live="polite" style="min-height:3em;margin:10px 0"></p>
+<input type="range" id="cpSeek" min="0" value="0" aria-label="Step" style="width:100%">
+<div class="row"><button id="cpPrev">Back</button><button id="cpPlay">Play</button><button id="cpNext">Next</button><select id="cpSpd" aria-label="Speed"><option value="1800">Slow</option><option value="1000" selected>Normal</option><option value="450">Fast</option></select><span id="cpCount"></span></div></section>
+<section><pre id="cpCode"></pre></section>
+<section><p class="note" id="cpC"></p></section>
+<p class="note" id="cpNav"></p>
+</div>
+<div id="page" hidden></div>
+<div id="viz" hidden>
+<p><a class="back" href="#problems">← DSA Problems</a> / Sorting</p>
+<h1>Quick Sort</h1>
+<p class="sub">Lomuto partition. Pick a pivot, move smaller values left of it, then repeat on each side.</p>
+<section class="row"><select id="pre" aria-label="Sample input"><option value="33,10,55,26,17,42,24">Standard</option><option value="9,3,6,1">Small</option><option value="60,50,40,30,20,10">Reverse sorted</option><option value="10,20,30,40,50,60">Already sorted</option><option value="7,7,7,7,7,7">All equal</option></select><input id="in" aria-label="Custom array, comma separated"><button id="load">Use this array</button></section>
+<section><div id="bars"></div>
+<div class="key"><i style="background:var(--pivot)"></i>Pivot<i style="background:var(--acc)"></i>Comparing<i style="background:var(--low)"></i>≤ pivot<i style="background:var(--done)"></i>Final position</div>
+<p id="msg" aria-live="polite"></p>
+<input type="range" id="seek" min="0" value="0" aria-label="Step">
+<div class="row"><button id="prev">Back</button><button id="play">Play</button><button id="next">Next</button><select id="spd" aria-label="Speed"><option value="1200">Slow</option><option value="650" selected>Normal</option><option value="250">Fast</option></select><span id="count"></span></div></section>
+<section><pre id="code"></pre></section>
+<section><p class="note">Time: O(n log n) on average, O(n²) in the worst case. Space: O(log n) for the recursion stack.</p></section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const LIVE={"p2-quick-sort":1};
+const C=[
+["Fundamentals","Big-O, recursion and the core ideas every other topic builds on.","Big O Notation|Recurrence Relation|Recursion Call Stack|Divide And Conquer|Memoization Vs Tabulation"],
+["Time Complexity Patterns","See how loops and recursion turn into work, one cube per operation.","Hash Lookup (O(1))|Halving Loop (O(log n))|Single Loop (O(n))|Sequential Loops (O(n + m))|Loop + Binary Search (O(n log n))|Divide & Conquer Levels (O(n log n))|Nested Loops (O(n²))|Triangular Loop (O(n²))|Branching Recursion (O(2ⁿ))|Permutation Tree (O(n!))"],
+["Space Complexity Patterns","Count the extra memory an algorithm needs as the input grows.","Two Pointers (O(1) Space)|Fixed-Size Counts (O(1) Space)|Rolling DP Variables (O(1) Space)|Recursive Halving (O(log n) Space)|Hash Set of Seen (O(n) Space)|New Output Array (O(n) Space)|Linear Recursion (O(n) Space)|BFS Queue (O(n) Space)|2D DP Table (O(n·m) Space)|Storing All Subsets (O(n·2ⁿ) Space)"],
+["Bit Manipulation","Flip, mask and shift the bits behind fast integer tricks.","Bitwise Operators|Bit Masking|Power of Two"],
+["Arrays & Two Pointers","Pointers, windows and prefix sums that turn O(n²) scans into O(n).","Dynamic Array|Container Water|Container Most Water|Trapping Rain Water|Two Pointers|Sliding Window|Prefix Sum|Kadane's Algorithm|Fast and Slow Pointers|Quickselect"],
+["Linear Data Structures","Linked lists, stacks, queues and hash tables, one operation at a time.","Linked List|Stack|Queue|Deque|Circular Queue|Monotonic Stack|Monotonic Queue|Hash Table Separate Chaining|Hash Table Open Addressing"],
+["Searching","Binary search and its variants: bounds, rotated arrays and searching the answer space.","Naive Search|Binary Search|Lower Bound|Upper Bound|Search in Rotated Sorted Array|Binary Search on the Answer"],
+["Sorting","Comparison and distribution sorts, one swap at a time.","Bubble Sort|Selection Sort|Insertion Sort|Shell Sort|Merge Sort|Quick Sort|Heap Sort|Counting Sort|Radix Sort|Bucket Sort|Cyclic Sort|Tim Sort|External Sort"],
+["Trees","Search trees, self-balancing trees, heaps, range trees and tries.","Binary Search Tree|Tree Traversals|Morris Traversal|Binary Heap|Top K Elements with a Heap|K-Way Merge|Huffman Coding|AVL Trees|Red Black Trees|Segment Tree|Fenwick Tree|Skip Lists|Trie"],
+["Backtracking","Try a choice, check it, and undo it when it fails.","N Queens|Sudoku Solver|Maze Solver|Word Search|Subsets|Permutations|Generate Parentheses|Combination Sum|Subsets via Bitmask"],
+["Dynamic Programming","Fill a table of subproblems, then trace the answer back.","Edit Distance|LCS|Knapsack|Coin Change|Unbounded Knapsack|Subset Sum|Unique Paths|Matrix Chain|Fibonacci|Longest Increasing Subsequence|Dp On Trees|Bitmask Dp"],
+["Graphs","Traversals, shortest paths, spanning trees and flows.","Graph BFS|Graph DFS|Grid Traversal (BFS and DFS)|Dijkstra|Kruskal|Prim|Topological Sort|Cycle Detection|Bellman Ford|A* Search|Floyd-Warshall|Tarjan's Algorithm|Kosaraju's Algorithm|Articulation Points|Bridges|Max-Flow / Min-Cut|Bipartite Check|Union Find"],
+["String Matching","Find a pattern in text without rechecking characters.","KMP|Rabin-Karp|Boyer-Moore|Z-Algorithm|Manacher's Algorithm|Suffix Array|Suffix Tree|Aho-Corasick"]];
+const P=[
+["Pattern Printing","Nested loops that print stars and numbers, row by row.",12,"Right-Angled Triangle of Stars~E|Inverted Right-Angled Triangle~E|Pyramid of Stars~E|Inverted Pyramid~E|Hollow Square~E|Hollow Triangle~E|Diamond Pattern~E|Floyd's Triangle~E|Mirror Number Pattern~M|Butterfly Pattern~M|Hourglass Pattern~M|Spiral Number Pattern~M"],
+["Sorting","Classic sorts and the problems that lean on a sorted order.",12,"Bubble Sort~E|Selection Sort~E|Insertion Sort~E|Shell Sort~M|Merge Sort~M|Quick Sort~M|Bucket Sort~M|Counting Sort~E|Heap Sort~M|Maximum Gap~H|Radix Sort~M|Sort an Array~M"],
+["Array","In-place updates, rotations and single passes over an array.",27],
+["String","Scan, compare and rebuild strings one character at a time.",31],
+["Bit Manipulation","Masks, shifts and XOR tricks on the bits of an integer.",9,"Single Number~E|Counting Bits~E|Single Number III~M|Hamming Distance~E|Number of 1 Bits~E|Reverse Bits~E|Single Number II~M|Sum of Two Integers~M|Bitwise AND of Numbers Range~M"],
+["Hash Table","Count, group and look up values in constant time.",21,"Ransom Note~E|Number of Good Pairs~E|Maximum Number of Balloons~E|Contains Duplicate II~E|Isomorphic Strings~E|Group Anagrams~M|Reorganize String~M|Longest Consecutive Sequence~M|Number of Good Ways to Split a String~M|Two Sum~E|Determine if Two Strings Are Close~M|Encode and Decode TinyURL~M|First Unique Character in a String~E|Group Shifted Strings~M|Happy Number~E|Insert Delete GetRandom O(1)~M|Longest Palindrome~E|Valid Anagram~E|Word Pattern~E|Design HashMap~E|Intersection of Two Arrays II~E"],
+["Two Pointers","Two indices that walk toward each other or in step.",13],
+["Prefix Sum","Precompute running totals so any range sum is one subtraction.",9,"Contiguous Array~M|Continuous Subarray Sum~M|Subarray Sum Equals K~M|Subarray Sum Divisible by K~M|Running Sum of 1d Array~E|Find Pivot Index~E|Maximum Population Year~E|Range Addition~M|Matrix Block Sum~M"],
+["Sliding Window","Grow and shrink a window over the input instead of rescanning it.",27],
+["Kadane's Algorithm","Keep the best subarray ending here, and the best seen so far.",6,"Maximum Subarray~M|Maximum Product Subarray~M|Best Sightseeing Pair~M|Maximum Absolute Sum of Any Subarray~M|Maximum Subarray Sum with One Deletion~M|Maximum Sum Circular Subarray~M"],
+["Matrix","Walk, rotate and search a grid of rows and columns.",10],
+["Linked List","Rewire next pointers to reverse, merge and reorder nodes.",29,"Middle of the Linked List~E|Remove Nth Node From End of List~M|Reverse Linked List~E|Reverse Linked List II~M|Reverse Nodes in k-Group~H|Remove Duplicates from Sorted List II~M|Merge Two Sorted Lists~M|Linked List Cycle II~M|Swap Nodes in Pairs~M|Partition List~M|Rotate List~M|Add Two Numbers~M|Copy List with Random Pointer~M|Flatten a Multilevel Doubly Linked List~M|Intersection of Two Linked Lists~E|Add Two Numbers II~M|Convert Sorted List to Binary Search Tree~M|Delete the Middle Node of a Linked List~M|Delete Node in a Linked List~M|Design Linked List~M|Insert Node in Linked List~E|Insert into a Sorted Circular Linked List~M|LRU Cache~M|Merge In Between Linked Lists~M|Odd Even Linked List~M|Palindrome Linked List~E|Remove Duplicates from Sorted List~E|Reorder List~M|Sort List~M"],
+["Stack","Last in, first out: matching brackets and monotonic stacks.",45,"Valid Parentheses~E|Remove All Adjacent Duplicates In String~E|Remove Duplicate Letters~M|Removing Stars From a String~M|Evaluate Reverse Polish Notation~M|Basic Calculator II~M|Longest Valid Parentheses~H|Next Greater Element I~E|Daily Temperatures~M|132 Pattern~M|Number of Visible People in a Queue~H|Largest Rectangle in Histogram~H|Asteroid Collision~M|Baseball Game~E|Basic Calculator~H|Buildings With an Ocean View~M|Car Fleet~M|Create Maximum Number~H|Decode String~M|Design a Text Editor~H|Design Browser History~M|Exclusive Time of Functions~M|Find the Most Competitive Subsequence~M|Implement Queue Using Stacks~E|Implement Stack Using Queues~E|Max Stack~H|Maximum Frequency Stack~H|Maximum Nesting Depth of the Parentheses~E|Maximum Score From Removing Substrings~M|Maximum Width Ramp~M|Min Stack~M|Minimum Add to Make Parentheses Valid~M|Minimum Remove to Make Valid Parentheses~M|Next Greater Element II~M|Next Greater Node In Linked List~M|Online Stock Span~M|Remove Invalid Parentheses~H|Remove K Digits~M|Simplify Path~M|Valid Parenthesis String~M|Validate Stack Sequences~M|Final Prices With a Special Discount in a Shop~E|Max Chunks To Make Sorted~M|Sum of Subarray Minimums~M|Sum of Subarray Ranges~M"],
+["Queue","First in, first out: queues, deques and design problems.",12,"Reveal Cards In Increasing Order~M|Jump Game VI~M|Sliding Window Maximum~H|Max Value of Equation~H|Design Circular Deque~M|Design Circular Queue~M|Design Hit Counter~M|First Unique Number~M|Logger Rate Limiter~E|Moving Average from Data Stream~E|Number of Recent Calls~E|Time Needed to Buy Tickets~E"],
+["Heap","Keep the smallest or largest item on top: top-k, merges and medians.",29,"Sort Colors~M|Kth Largest Element in an Array~M|Sort Characters By Frequency~M|Furthest Building You Can Reach~M|Top K Frequent Elements~M|Find Median from Data Stream~H|IPO~H|K Closest Points to Origin~M|Find K Pairs with Smallest Sums~M|Merge k Sorted Lists~H|All O'one Data Structure~H|Employee Free Time~H|Kth Largest Element in a Stream~E|Find the Kth Largest Integer in the Array~M|Last Stone Weight~E|LFU Cache~H|Maximum Performance of a Team~H|Minimum Cost to Connect Sticks~M|Minimum Cost to Hire K Workers~H|Minimum Number of Refueling Stops~H|Process Tasks Using Servers~H|Single-Threaded CPU~M|The Skyline Problem~H|Sliding Window Median~H|Smallest Range Covering Elements from K Lists~H|Stock Price Fluctuation~M|Task Scheduler~M|Top K Frequent Words~M|Two Best Non-Overlapping Events~M"],
+["Binary Search","Halve the search space each step, on arrays and on answers.",27,"Search Insert Position~E|Search in Rotated Sorted Array~M|Find Peak Element~M|Find Minimum in Rotated Sorted Array~M|Search in 2D Matrix~M|Binary Search~E|Capacity To Ship Packages Within D Days~M|Find First and Last Position of Element in Sorted Array~M|Find First Occurrence~E|Find in Mountain Array~H|Find K Closest Elements~M|Find K-th Smallest Pair Distance~H|Find Smallest Letter Greater Than Target~E|First Bad Version~E|Guess Number Higher or Lower~E|Koko Eating Bananas~M|Magnetic Force Between Two Balls~M|Minimum Number of Days to Make m Bouquets~M|Most Profit Assigning Work~M|Search a 2D Matrix II~M|Search in Rotated Sorted Array II~M|Snapshot Array~M|Split Array Largest Sum~H|Time Based Key-Value Store~M|Valid Perfect Square~E|Median of Two Sorted Arrays~H|Random Pick with Weight~M"],
+["Backtracking","Try a choice, recurse, and undo it when it fails.",17],
+["Tree","Traversals, depths and paths on binary trees.",46,"Binary Tree Level Order Traversal~M|Binary Tree Right Side View~M|Binary Tree Zigzag Level Order Traversal~M|Populating Next Right Pointers in Each Node II~M|Binary Tree Preorder Traversal~E|Same Tree~E|Symmetric Tree~E|Binary Tree Paths~E|Convert Sorted Array to Binary Search Tree~E|Maximum Difference Between Node and Ancestor~M|Path Sum III~M|Binary Tree Inorder Traversal~E|Minimum Distance Between BST Nodes~E|Validate Binary Search Tree~M|Kth Smallest Element in a BST~M|Binary Tree Postorder Traversal~E|Invert Binary Tree~E|Diameter of Binary Tree~M|Lowest Common Ancestor of a Binary Tree~M|Find Duplicate Subtrees~M|Flatten Binary Tree to Linked List~M|Distribute Coins in Binary Tree~M|House Robber III~M|Binary Tree Maximum Path Sum~H|Binary Tree Cameras~H|Average of Levels in Binary Tree~E|Balanced Binary Tree~E|Boundary of Binary Tree~M|Check Completeness of a Binary Tree~M|Construct Binary Tree from Inorder and Postorder Traversal~M|Construct Binary Tree from Preorder and Inorder Traversal~M|Construct Quad Tree~M|Count Complete Tree Nodes~M|Count Good Nodes in Binary Tree~M|Delete Nodes And Return Forest~M|Longest Univalue Path~M|Maximum Binary Tree~M|Maximum Width of Binary Tree~M|Path Sum II~M|Populating Next Right Pointers in Each Node~M|Serialize and Deserialize Binary Tree~H|Step-By-Step Directions From a Binary Tree Node to Another~M|Subtree of Another Tree~E|Sum of Left Leaves~E|Sum Root to Leaf Numbers~M|Vertical Order Traversal of a Binary Tree~H"],
+["BST","Search trees where every left value is smaller than its parent.",18,"Trim Binary Search Tree~M|Balance a Binary Search Tree~M|Binary Search Tree Iterator~M|Closest Binary Search Tree Value~E|Construct BST from Preorder Traversal~M|Convert BST to Sorted Doubly Linked List~M|Delete from BST~M|Delete Node in a BST~M|Inorder Successor in BST~M|Inorder Successor in BST II~M|Insert into BST~E|Insert into a Binary Search Tree~M|Largest BST Subtree~M|Lowest Common Ancestor of a BST~E|Minimum Absolute Difference in BST~E|Range Sum of BST~E|Recover Binary Search Tree~H|Search in a Binary Search Tree~E"],
+["Tries","Prefix trees that share the start of every word.",12],
+["Intervals","Sort by start, then merge, insert or count overlaps.",19],
+["Greedy","Take the best local choice and never look back.",13],
+["Graph","BFS, DFS, shortest paths, topological order and union-find.",80],
+["Dynamic Programming","Fill a table of subproblems, then read the answer off it.",84,"Longest Increasing Subsequence~M|Minimum Path Sum~M|Russian Doll Envelopes~H|Climbing Stairs~E|Min Cost Climbing Stairs~E|House Robber~M|House Robber II~M|Unique Paths II~M|Count Square Submatrices with All Ones~M|Maximum Number of Points with Cost~M|Burst Balloons~H|Maximum Profit in Job Scheduling~H|Longest Common Subsequence~M|Edit Distance~M|Longest Palindromic Subsequence~M|Decode Ways~M|Wildcard Matching~H|Distinct Subsequences~H|Coin Change~M|Coin Change II~M|Perfect Squares~M|Partition Equal Subset Sum~M|Target Sum~M|Last Stone Weight II~M|Triangle~M|Fibonacci Number~E|Maximum Length of Pair Chain~M|Delete and Earn~M|Integer Break~M|Greatest Sum Divisible by Three~M|Number of Ways to Paint N × 3 Grid~H|Ones and Zeroes~M|Profitable Schemes~H|Minimum Cost For Tickets~M|Number of Longest Increasing Subsequence~M|Longest String Chain~M|Longest Arithmetic Subsequence~M|Pascal's Triangle~E|Unique Paths~M|Maximal Square~M|Paint House~M|Minimum Falling Path Sum~M|Remove Boxes~H|Maximal Rectangle~H|Cherry Pickup~H|Dungeon Game~H|Longest Increasing Path in a Matrix~H|Painting a Grid With Three Different Colors~H|Minimum Cost Path with Teleportations~H|Frog Jump~H|Optimal Account Balancing~H|Minimum Difficulty of a Job Schedule~H|Minimum Cost to Cut a Stick~H|Word Break~M|Interleaving String~M|Minimum Deletions to Make String Balanced~M|Word Break II~H|Regular Expression Matching~H|Palindrome Partitioning II~H|Strange Printer~H|Shortest Common Supersequence~H|Unique Binary Search Trees II~M|Number of Ways to Arrive at Destination~M|Sum of Distances in Tree~H|Campus Bikes II~M|Partition to K Equal Sum Subsets~M|Minimum Number of Work Sessions~M|Fair Distribution of Cookies~M|Shortest Path Visiting All Nodes~H|Count Numbers with Unique Digits~M|Number of Digit One~H|Numbers At Most N Given Digit Set~H|Knight Probability in Chessboard~M|Soup Servings~M|New 21 Game~M|Best Time to Buy and Sell Stock with Cooldown~M|Best Time to Buy and Sell Stock with Transaction Fee~M|Best Time to Buy and Sell Stock III~H|Best Time to Buy and Sell Stock IV~H|Longest Palindromic Substring~M|Concatenated Words~H|Constrained Subsequence Sum~H|Count of Range Sum~H|Number of People Aware of a Secret~M"],
+["BIT / Segment Tree","Range queries and point updates in logarithmic time.",16],
+["Math & Geometry","Number theory, digits and points on a plane.",22]];
+const D={E:"Easy",M:"Med",H:"Hard"};
+let tab="concepts";
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function renderList(){
+  const q=$("q").value.trim().toLowerCase();
+  const html=(tab==="concepts"?C.map(g=>[g[0],g[1],g[2].split("|")]):P.map(g=>[g[0],g[1]+" ("+g[2]+" problems)",g[3]?g[3].split("|"):[]])).map((g,gi)=>{
+    const items=g[2].map((t,i)=>{const[n,d]=t.split("~");return{n,d,i}}).filter(x=>!q||x.n.toLowerCase().includes(q)||g[0].toLowerCase().includes(q));
+    if(q&&!items.length&&!g[0].toLowerCase().includes(q))return"";
+    const li=items.map(x=>{const id=(tab==="concepts"?"c":"p")+(gi+1)+"-"+slug(x.n);const nm=`<a href="#${id}"${LIVE[id]||BS[id]||SO[id]||CP[id]?"":' class="soon"'}>${esc(x.n)}</a>`;return`<li><i>${String(x.i+1).padStart(2,"0")}</i>${nm}${x.d?`<span class="tag">${D[x.d]}</span>`:""}</li>`}).join("");
+    const more=tab==="problems"&&!g[2].length?`<p class="note">Problem list coming soon.</p>`:"";
+    return`<div class="grp"><h2>${String(gi+1).padStart(2,"0")} ${esc(g[0])}</h2><p>${esc(g[1])}</p><ul class="items">${li}</ul>${more}</div>`}).join("");
+  $("list").innerHTML=html||`<p class="note">No topics match your search. Try a shorter keyword.</p>`;
+  $("t1").className=tab==="concepts"?"on":"";$("t2").className=tab==="problems"?"on":"";
+}
+$("t1").onclick=()=>{location.hash="concepts"};$("t2").onclick=()=>{location.hash="problems"};
+$("q").oninput=renderList;
+function route(){
+  const h=location.hash.slice(1);
+  const m=/^([cp])(\d+)-/.exec(h);
+  if(m){const g=(m[1]==="c"?C:P)[m[2]-1];const items=g?(m[1]==="c"?g[2]:g[3]||"").split("|"):[];const i=items.findIndex(t=>m[1]+m[2]+"-"+slug(t.split("~")[0])===h);
+    if(i>=0){stop();$("home").hidden=true;window.scrollTo(0,0);$("bs").hidden=true;bsStop();$("so").hidden=true;soStop();$("cp").hidden=true;cpStop();if(h==="p2-quick-sort"){$("viz").hidden=false;$("page").hidden=true}else if(CP[h]){$("viz").hidden=true;$("page").hidden=true;cpShow(h)}else if(SO[h]){$("viz").hidden=true;$("page").hidden=true;soShow(h)}else if(BS[h]){$("viz").hidden=true;$("page").hidden=true;bsShow(h)}else{$("viz").hidden=true;detail(m[1],+m[2],g,items,i)}return}}
+  tab=h==="problems"?"problems":"concepts";$("home").hidden=false;$("viz").hidden=true;$("page").hidden=true;$("bs").hidden=true;bsStop();$("so").hidden=true;soStop();$("cp").hidden=true;cpStop();stop();renderList();
+}
+addEventListener("hashchange",route);
+const BS={
+"p16-binary-search":{t:"Binary Search",d:"Find a target in a sorted array by halving the search range at every step.",l:["Sorted array","Target"],v:["-1,0,3,5,9,12","9"],sorted:1,c:"Time O(log n), space O(1).",
+code:["int search(vector<int>& nums, int target) {","  int lo = 0, hi = nums.size() - 1;","  while (lo <= hi) {","    int mid = lo + (hi - lo) / 2;","    if (nums[mid] == target) return mid;","    if (nums[mid] < target) lo = mid + 1;","    else hi = mid - 1;","  }","  return -1;","}"],
+gen:(a,x,S)=>{let lo=0,hi=a.length-1;S(1,`Search range is [${lo}..${hi}].`,{lo,hi});
+while(lo<=hi){const m=(lo+hi)>>1;S(3,`mid = ${m}, nums[mid] = ${a[m]}.`,{lo,hi,m});
+if(a[m]===x){S(4,`${a[m]} equals the target ${x}. Return ${m}.`,{lo,hi,m,res:m});return}
+if(a[m]<x){S(5,`${a[m]} < ${x}: discard the left half, lo = ${m+1}.`,{lo,hi,m});lo=m+1}else{S(6,`${a[m]} > ${x}: discard the right half, hi = ${m-1}.`,{lo,hi,m});hi=m-1}}
+S(8,"lo > hi, so the range is empty. Return -1.")}},
+"p16-search-insert-position":{t:"Search Insert Position",d:"Return the index of the target, or where it would be inserted to keep the array sorted (lower bound).",l:["Sorted array","Target"],v:["1,3,5,6","2"],sorted:1,c:"Time O(log n), space O(1). The upper bound hi = n is exclusive.",
+code:["int searchInsert(vector<int>& nums, int target) {","  int lo = 0, hi = nums.size();","  while (lo < hi) {","    int mid = lo + (hi - lo) / 2;","    if (nums[mid] < target) lo = mid + 1;","    else hi = mid;","  }","  return lo;","}"],
+gen:(a,x,S)=>{let lo=0,hi=a.length;S(1,`Candidate positions are [${lo}..${hi}]. hi is exclusive.`,{lo,hi:hi-1});
+while(lo<hi){const m=(lo+hi)>>1;S(3,`mid = ${m}, nums[mid] = ${a[m]}.`,{lo,hi:hi-1,m});
+if(a[m]<x){S(4,`${a[m]} < ${x}: the answer is right of mid, lo = ${m+1}.`,{lo,hi:hi-1,m});lo=m+1}else{S(5,`${a[m]} ≥ ${x}: mid could be the answer, hi = ${m}.`,{lo,hi:hi-1,m});hi=m}}
+S(7,`lo = hi = ${lo}. Insert ${x} at index ${lo}.`,{res:lo})}},
+"p16-find-first-occurrence":{t:"Find First Occurrence",d:"Find the leftmost index of a target in a sorted array that may contain duplicates.",l:["Sorted array","Target"],v:["1,2,2,2,3,4","2"],sorted:1,c:"Time O(log n), space O(1). Keep searching left after a match.",
+code:["int firstOccurrence(vector<int>& a, int x) {","  int lo = 0, hi = a.size() - 1, ans = -1;","  while (lo <= hi) {","    int mid = lo + (hi - lo) / 2;","    if (a[mid] == x) { ans = mid; hi = mid - 1; }","    else if (a[mid] < x) lo = mid + 1;","    else hi = mid - 1;","  }","  return ans;","}"],
+gen:(a,x,S)=>{let lo=0,hi=a.length-1,ans=-1;S(1,"No match found yet: ans = -1.",{lo,hi});
+while(lo<=hi){const m=(lo+hi)>>1;S(3,`mid = ${m}, a[mid] = ${a[m]}.`,{lo,hi,m,res:ans<0?undefined:ans});
+if(a[m]===x){S(4,`Match at ${m}. Save ans = ${m}, then look further left: hi = ${m-1}.`,{lo,hi,m});ans=m;hi=m-1}
+else if(a[m]<x){S(5,`${a[m]} < ${x}: lo = ${m+1}.`,{lo,hi,m,res:ans<0?undefined:ans});lo=m+1}else{S(6,`${a[m]} > ${x}: hi = ${m-1}.`,{lo,hi,m,res:ans<0?undefined:ans});hi=m-1}}
+S(8,ans<0?"Target not found. Return -1.":`First occurrence is index ${ans}.`,{res:ans<0?undefined:ans})}},
+"p16-first-bad-version":{t:"First Bad Version",d:"Versions 1..n, and every version after the first bad one is also bad. Find it with the fewest isBadVersion calls.",l:["Number of versions (n)","First bad version"],v:["10","7"],c:"Time O(log n) API calls, space O(1).",
+arr:(p,x)=>p.length===1&&p[0]>=1&&p[0]<=30&&x>=1&&x<=p[0]?Array.from({length:p[0]},(_,i)=>i+1):null,err:"Enter n from 1 to 30, and a bad version between 1 and n.",
+code:["int firstBadVersion(int n) {","  int lo = 1, hi = n;","  while (lo < hi) {","    int mid = lo + (hi - lo) / 2;","    if (isBadVersion(mid)) hi = mid;","    else lo = mid + 1;","  }","  return lo;","}"],
+gen:(a,x,S)=>{let lo=0,hi=a.length-1;S(1,`Versions 1 to ${a.length}. The first bad version is somewhere inside.`,{lo,hi});
+while(lo<hi){const m=(lo+hi)>>1,b=a[m]>=x;S(4,`isBadVersion(${a[m]}) returns ${b}.`,{lo,hi,m});
+if(b){S(4,`Bad: the first bad version is ${a[m]} or earlier, hi = ${a[m]}.`,{lo,hi,m});hi=m}else{S(5,`Good: the first bad version is later, lo = ${a[m]+1}.`,{lo,hi,m});lo=m+1}}
+S(7,`lo = hi. The first bad version is ${a[lo]}.`,{res:lo})}},
+"p16-find-peak-element":{t:"Find Peak Element",d:"A peak is greater than its neighbors. Compare mid with mid + 1 to decide which side must contain a peak.",l:["Array (adjacent values differ)"],v:["1,2,1,3,5,6,4"],c:"Time O(log n), space O(1). Any peak is a valid answer.",
+code:["int findPeakElement(vector<int>& a) {","  int lo = 0, hi = a.size() - 1;","  while (lo < hi) {","    int mid = lo + (hi - lo) / 2;","    if (a[mid] < a[mid + 1]) lo = mid + 1;","    else hi = mid;","  }","  return lo;","}"],
+gen:(a,x,S)=>{let lo=0,hi=a.length-1;S(1,`Search range is [${lo}..${hi}].`,{lo,hi});
+while(lo<hi){const m=(lo+hi)>>1;S(3,`mid = ${m}: compare ${a[m]} with its right neighbor ${a[m+1]}.`,{lo,hi,m});
+if(a[m]<a[m+1]){S(4,`${a[m]} < ${a[m+1]}: the slope rises, so a peak is to the right. lo = ${m+1}.`,{lo,hi,m});lo=m+1}else{S(5,`${a[m]} > ${a[m+1]}: mid or a point left of it is a peak. hi = ${m}.`,{lo,hi,m});hi=m}}
+S(7,`A peak is at index ${lo} (value ${a[lo]}).`,{res:lo})}},
+"p16-find-minimum-in-rotated-sorted-array":{t:"Find Minimum in Rotated Sorted Array",d:"Compare mid with the right end to tell which half holds the rotation point.",l:["Rotated sorted array"],v:["4,5,6,7,0,1,2"],c:"Time O(log n), space O(1). Assumes distinct values.",
+code:["int findMin(vector<int>& a) {","  int lo = 0, hi = a.size() - 1;","  while (lo < hi) {","    int mid = lo + (hi - lo) / 2;","    if (a[mid] > a[hi]) lo = mid + 1;","    else hi = mid;","  }","  return a[lo];","}"],
+gen:(a,x,S)=>{let lo=0,hi=a.length-1;S(1,`Search range is [${lo}..${hi}].`,{lo,hi});
+while(lo<hi){const m=(lo+hi)>>1;S(3,`mid = ${m}: compare ${a[m]} with the right end ${a[hi]}.`,{lo,hi,m});
+if(a[m]>a[hi]){S(4,`${a[m]} > ${a[hi]}: the minimum is right of mid. lo = ${m+1}.`,{lo,hi,m});lo=m+1}else{S(5,`${a[m]} ≤ ${a[hi]}: the minimum is at mid or left of it. hi = ${m}.`,{lo,hi,m});hi=m}}
+S(7,`The minimum is ${a[lo]} at index ${lo}.`,{res:lo})}},
+"p16-search-in-rotated-sorted-array":{t:"Search in Rotated Sorted Array",d:"One half around mid is always sorted. Check whether the target lies in the sorted half, then discard the other half.",l:["Rotated sorted array","Target"],v:["4,5,6,7,0,1,2","0"],c:"Time O(log n), space O(1). Assumes distinct values.",
+code:["int search(vector<int>& a, int target) {","  int lo = 0, hi = a.size() - 1;","  while (lo <= hi) {","    int mid = lo + (hi - lo) / 2;","    if (a[mid] == target) return mid;","    if (a[lo] <= a[mid]) {            // left half is sorted","      if (a[lo] <= target && target < a[mid]) hi = mid - 1;","      else lo = mid + 1;","    } else {                          // right half is sorted","      if (a[mid] < target && target <= a[hi]) lo = mid + 1;","      else hi = mid - 1;","    }","  }","  return -1;","}"],
+gen:(a,x,S)=>{let lo=0,hi=a.length-1;S(1,`Search range is [${lo}..${hi}].`,{lo,hi});
+while(lo<=hi){const m=(lo+hi)>>1;S(3,`mid = ${m}, a[mid] = ${a[m]}.`,{lo,hi,m});
+if(a[m]===x){S(4,`Found ${x} at index ${m}.`,{lo,hi,m,res:m});return}
+if(a[lo]<=a[m]){const g=a[lo]<=x&&x<a[m];S(5,`${a[lo]} ≤ ${a[m]}: the left half is sorted. Is ${x} in [${a[lo]}, ${a[m]})? ${g?"Yes":"No"}.`,{lo,hi,m});
+if(g){S(6,`Go left: hi = ${m-1}.`,{lo,hi,m});hi=m-1}else{S(7,`Go right: lo = ${m+1}.`,{lo,hi,m});lo=m+1}}
+else{const g=a[m]<x&&x<=a[hi];S(8,`${a[lo]} > ${a[m]}: the right half is sorted. Is ${x} in (${a[m]}, ${a[hi]}]? ${g?"Yes":"No"}.`,{lo,hi,m});
+if(g){S(9,`Go right: lo = ${m+1}.`,{lo,hi,m});lo=m+1}else{S(10,`Go left: hi = ${m-1}.`,{lo,hi,m});hi=m-1}}}
+S(13,"The range is empty. Return -1.")}},
+"p16-koko-eating-bananas":{t:"Koko Eating Bananas",d:"Binary search on the answer: find the smallest eating speed that finishes every pile within h hours.",l:["Piles","Hours (h)"],v:["3,6,7,11","8"],c:"Time O(n log m) where m is the largest pile, space O(1). Cells show candidate speeds.",
+arr:(p,h)=>p.every(v=>v>=1)&&Math.max(...p)<=40&&h>=p.length?Array.from({length:Math.max(...p)},(_,i)=>i+1):null,err:"Enter piles between 1 and 40, and h at least the number of piles.",
+code:["int minEatingSpeed(vector<int>& piles, int h) {","  int lo = 1, hi = *max_element(piles.begin(), piles.end());","  while (lo < hi) {","    int mid = lo + (hi - lo) / 2;","    long long hours = 0;","    for (int p : piles) hours += (p + mid - 1) / mid;","    if (hours <= h) hi = mid;","    else lo = mid + 1;","  }","  return lo;","}"],
+gen:(a,h,S,p)=>{let lo=1,hi=a.length;const R=(m)=>({lo:lo-1,hi:hi-1,m:m-1});S(1,`Speed is between 1 and ${hi}, the largest pile.`,R(0));
+while(lo<hi){const m=(lo+hi)>>1,t=p.reduce((s,v)=>s+Math.ceil(v/m),0);S(5,`Speed ${m}: ${p.map(v=>Math.ceil(v/m)).join(" + ")} = ${t} hours (limit ${h}).`,R(m));
+if(t<=h){S(6,`${t} ≤ ${h}: speed ${m} works. Try slower, hi = ${m}.`,R(m));hi=m}else{S(7,`${t} > ${h}: too slow. lo = ${m+1}.`,R(m));lo=m+1}}
+S(9,`The minimum speed is ${lo} bananas per hour.`,{res:lo-1})}}
+};
+let bsId="",bsSt=[],bsA=[],bsK=0,bsT=null;
+function bsStop(){clearInterval(bsT);bsT=null;$("bsPlay").textContent="Play"}
+function bsRun(){
+  const e=BS[bsId],p=$("bsI1").value.split(",").map(s=>s.trim()).filter(Boolean).map(Number),x=+$("bsI2").value;
+  const a=e.arr?e.arr(p,x):(p.length>=1&&p.length<=30?p:null);
+  const bad=!a||p.some(isNaN)||(e.l[1]&&isNaN(x))||(e.sorted&&a.some((v,i)=>i&&v<a[i-1]));
+  bsStop();
+  if(bad){$("bsMsg").textContent=e.err||"Enter 1 to 30 numbers separated by commas"+(e.sorted?", sorted in ascending order":"")+".";return}
+  bsA=a;bsSt=[];e.gen(a,x,(line,msg,o={})=>bsSt.push({line,msg,...o}),p);
+  $("bsSeek").max=bsSt.length-1;bsDraw(0);
+}
+function bsDraw(n){
+  bsK=Math.max(0,Math.min(n,bsSt.length-1));const s=bsSt[bsK];
+  $("bsCells").innerHTML=bsA.map((v,i)=>{const on=s.lo!==undefined&&i>=s.lo&&i<=s.hi;const lb=[i===s.lo?"lo":"",i===s.m?"mid":"",i===s.hi?"hi":""].filter(Boolean).join(" ");
+    return`<div class="c${on?"":" dim"}${i===s.m?" mid":""}${i===s.res?" res":""}"><b>${v}</b><small>${i}</small><em>${lb}</em></div>`}).join("");
+  $("bsMsg").textContent=s.msg;$("bsSeek").value=bsK;$("bsCount").textContent=`Step ${bsK} / ${bsSt.length-1}`;
+  [...$("bsCode").children].forEach((d,i)=>d.className=i===s.line?"hl":"");
+}
+function bsShow(id){
+  bsId=id;const e=BS[id];$("bs").hidden=false;
+  $("bsT").textContent=e.t;$("bsD").textContent=e.d;$("bsC").textContent=e.c;
+  $("bsL1").textContent=e.l[0]+":";$("bsL2").textContent=(e.l[1]||"")+":";$("bsL2").hidden=$("bsI2").hidden=!e.l[1];
+  $("bsI1").value=e.v[0];$("bsI2").value=e.v[1]||"";
+  $("bsCode").replaceChildren(...e.code.map(t=>{const d=document.createElement("div");d.textContent=t;return d}));
+  $("bsNav").innerHTML="More Binary Search animations: "+Object.keys(BS).map(k=>`<a class="back" href="#${k}">${esc(BS[k].t)}</a>`).join(", ")+".";
+  bsRun();
+}
+$("bsLoad").onclick=bsRun;
+$("bsPrev").onclick=()=>{bsStop();bsDraw(bsK-1)};$("bsNext").onclick=()=>{bsStop();bsDraw(bsK+1)};
+$("bsSeek").oninput=e=>{bsStop();bsDraw(+e.target.value)};
+$("bsPlay").onclick=()=>{if(bsT)return bsStop();if(bsK===bsSt.length-1)bsDraw(0);$("bsPlay").textContent="Pause";bsT=setInterval(()=>{bsDraw(bsK+1);if(bsK===bsSt.length-1)bsStop()},+$("bsSpd").value)};
+const SO={
+"p2-bubble-sort":{t:"Bubble Sort",d:"Repeatedly compare neighbors and swap them if they are out of order. Each pass bubbles the largest remaining value to the end.",c:"Time O(n²) average and worst, O(n) best case with the early exit. Space O(1). Stable.",
+code:["void bubbleSort(vector<int>& a) {","  int n = a.size();","  for (int i = 0; i < n - 1; i++) {","    bool swapped = false;","    for (int j = 0; j < n - i - 1; j++) {","      if (a[j] > a[j + 1]) {","        swap(a[j], a[j + 1]);","        swapped = true;","      }","    }","    if (!swapped) break;","  }","}"],
+gen:(a,S,D)=>{const n=a.length;
+for(let i=0;i<n-1;i++){let sw=false;S(3,`Pass ${i+1}: bubble the largest remaining value to index ${n-i-1}.`);
+for(let j=0;j<n-i-1;j++){S(5,`Compare ${a[j]} and ${a[j+1]}.`,{c:[j,j+1]});
+if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];sw=true;S(6,`${a[j+1]} is greater than ${a[j]}, so they swap.`,{k:[j,j+1]})}}
+D.push(n-i-1);
+if(!sw){S(10,"No swaps in this pass, so the array is already sorted. Break.");for(let t=0;t<n;t++)if(!D.includes(t))D.push(t);S(12,"Sorted.");return}
+S(10,`Index ${n-i-1} is now in its final position.`)}
+D.push(0);S(12,"Sorted.")}},
+"p2-selection-sort":{t:"Selection Sort",d:"Find the smallest value in the unsorted part and swap it to the front. Each pass fixes one position.",c:"Time O(n²) in every case. Space O(1). Not stable. At most n − 1 swaps.",
+code:["void selectionSort(vector<int>& a) {","  int n = a.size();","  for (int i = 0; i < n - 1; i++) {","    int minIdx = i;","    for (int j = i + 1; j < n; j++)","      if (a[j] < a[minIdx]) minIdx = j;","    swap(a[i], a[minIdx]);","  }","}"],
+gen:(a,S,D)=>{const n=a.length;
+for(let i=0;i<n-1;i++){let m=i;S(3,`Pass ${i+1}: assume a[${i}] = ${a[i]} is the minimum of the unsorted part.`,{k:[m]});
+for(let j=i+1;j<n;j++){S(5,`Compare ${a[j]} with the current minimum ${a[m]}.`,{c:[j],k:[m]});
+if(a[j]<a[m]){m=j;S(5,`New minimum: ${a[m]} at index ${m}.`,{k:[m]})}}
+if(m!==i)[a[i],a[m]]=[a[m],a[i]];
+D.push(i);S(6,m===i?`${a[i]} is already the minimum. Index ${i} is final.`:`Swap the minimum ${a[i]} into index ${i}. Index ${i} is final.`)}
+D.push(n-1);S(8,"Sorted.")}},
+"p2-insertion-sort":{t:"Insertion Sort",d:"Grow a sorted prefix. Take the next value (the key) and shift larger values right until the key fits.",c:"Time O(n²) worst and average, O(n) when nearly sorted. Space O(1). Stable.",
+code:["void insertionSort(vector<int>& a) {","  for (int i = 1; i < a.size(); i++) {","    int key = a[i];","    int j = i - 1;","    while (j >= 0 && a[j] > key) {","      a[j + 1] = a[j];","      j--;","    }","    a[j + 1] = key;","  }","}"],
+gen:(a,S,D)=>{const n=a.length,pre=m=>Array.from({length:m},(_,t)=>t);S(1,"A single element is already sorted.",{g:[0]});
+for(let i=1;i<n;i++){const key=a[i];let j=i-1;S(2,`Take key = ${key}. The prefix [0..${i-1}] is sorted.`,{k:[i],g:pre(i)});
+while(j>=0&&a[j]>key){a[j+1]=a[j];S(5,`${a[j]} > ${key}: shift ${a[j]} one place right.`,{c:[j+1],k:[j],g:pre(i+1)});j--}
+a[j+1]=key;S(8,`Insert ${key} at index ${j+1}.`,{k:[j+1],g:pre(i+1)})}
+for(let t=0;t<n;t++)D.push(t);S(10,"Sorted.")}},
+"p2-shell-sort":{t:"Shell Sort",d:"Insertion sort on elements that are gap apart, then shrink the gap. Far-apart elements move early, so the final gap-1 pass has little work left.",c:"Time depends on the gap sequence: about O(n²) with n/2 gaps, better with Knuth or Sedgewick gaps. Space O(1). Not stable.",
+code:["void shellSort(vector<int>& a) {","  int n = a.size();","  for (int gap = n / 2; gap > 0; gap /= 2) {","    for (int i = gap; i < n; i++) {","      int temp = a[i];","      int j = i;","      while (j >= gap && a[j - gap] > temp) {","        a[j] = a[j - gap];","        j -= gap;","      }","      a[j] = temp;","    }","  }","}"],
+gen:(a,S,D)=>{const n=a.length;
+for(let gap=n>>1;gap>0;gap>>=1){S(2,`Gap = ${gap}: insertion-sort the values that are ${gap} apart.`);
+for(let i=gap;i<n;i++){const temp=a[i],ch=Array.from({length:n},(_,t)=>t).filter(t=>t%gap===i%gap);let j=i;S(4,`Take temp = ${temp} from index ${i}.`,{k:[i],g:ch});
+while(j>=gap&&a[j-gap]>temp){a[j]=a[j-gap];S(7,`${a[j]} > ${temp}: move ${a[j]} from index ${j-gap} to ${j}.`,{c:[j],k:[j-gap],g:ch});j-=gap}
+a[j]=temp;S(10,`Place temp ${temp} at index ${j}.`,{k:[j],g:ch})}}
+for(let t=0;t<n;t++)D.push(t);S(13,"Sorted.")}},
+"p2-merge-sort":{t:"Merge Sort",d:"Split the array in half, sort each half recursively, then merge the two sorted halves.",c:"Time O(n log n) in every case. Space O(n) for the temporary buffer. Stable.",
+code:["void merge(vector<int>& a, int lo, int mid, int hi) {","  vector<int> tmp(a.begin() + lo, a.begin() + hi + 1);","  int i = lo, j = mid + 1, k = lo;","  while (i <= mid && j <= hi)","    a[k++] = (tmp[i - lo] <= tmp[j - lo]) ? tmp[i++ - lo] : tmp[j++ - lo];","  while (i <= mid) a[k++] = tmp[i++ - lo];","  while (j <= hi) a[k++] = tmp[j++ - lo];","}","","void mergeSort(vector<int>& a, int lo, int hi) {","  if (lo >= hi) return;","  int mid = lo + (hi - lo) / 2;","  mergeSort(a, lo, mid);","  mergeSort(a, mid + 1, hi);","  merge(a, lo, mid, hi);","}"],
+gen:(a,S,D)=>{
+const ms=(lo,hi)=>{if(lo>=hi)return;const mid=(lo+hi)>>1;S(11,`Split [${lo}..${hi}] into [${lo}..${mid}] and [${mid+1}..${hi}].`,{r:[lo,hi],k:[mid]});
+ms(lo,mid);ms(mid+1,hi);
+const t=a.slice(lo,hi+1);S(14,`Merge the sorted halves [${lo}..${mid}] and [${mid+1}..${hi}].`,{r:[lo,hi]});
+let i=lo,j=mid+1,k=lo;
+while(i<=mid&&j<=hi){const l=t[i-lo],r=t[j-lo],x=l<=r?(i++,l):(j++,r);a[k]=x;S(4,`Compare ${l} and ${r}: write ${x} to index ${k}.`,{r:[lo,hi],k:[k]});k++}
+while(i<=mid){a[k]=t[i++-lo];S(5,`Copy leftover ${a[k]} from the left half to index ${k}.`,{r:[lo,hi],k:[k]});k++}
+while(j<=hi){a[k]=t[j++-lo];S(6,`Copy leftover ${a[k]} from the right half to index ${k}.`,{r:[lo,hi],k:[k]});k++}};
+ms(0,a.length-1);for(let t=0;t<a.length;t++)D.push(t);S(15,"Sorted.")}}
+};
+let soId="",soSt=[],soK=0,soT=null,soMax=1;
+function soStop(){clearInterval(soT);soT=null;$("soPlay").textContent="Play"}
+function soRun(){
+  const e=SO[soId],v=$("soI").value.split(",").map(s=>s.trim()).filter(Boolean).map(Number);
+  soStop();
+  if(v.length<2||v.length>16||v.some(x=>!Number.isInteger(x)||x<0||x>999)){$("soMsg").textContent="Enter 2 to 16 whole numbers from 0 to 999, separated by commas.";return}
+  const a=[...v],D=[];soSt=[];e.gen(a,(line,msg,o={})=>soSt.push({a:[...a],d:[...D],line,msg,...o}),D);
+  soSt.unshift({a:[...v],d:[],line:0,msg:"Press Play or Next to start."});
+  soMax=Math.max(...v,1);
+  $("soBars").replaceChildren(...v.map(()=>{const d=document.createElement("div");d.append(document.createElement("span"));return d}));
+  $("soSeek").max=soSt.length-1;soDraw(0);
+}
+function soDraw(n){
+  soK=Math.max(0,Math.min(n,soSt.length-1));const s=soSt[soK];
+  [...$("soBars").children].forEach((el,i)=>{
+    el.style.height=Math.max(4,s.a[i]/soMax*200)+"px";el.firstChild.textContent=s.a[i];
+    let c="b";if(s.r&&(i<s.r[0]||i>s.r[1]))c+=" out";if(s.g&&s.g.includes(i))c+=" low";if(s.c&&s.c.includes(i))c+=" scan";if(s.k&&s.k.includes(i))c+=" pivot";if(s.d.includes(i))c+=" done";
+    el.className=c});
+  $("soMsg").textContent=s.msg;$("soSeek").value=soK;$("soCount").textContent=`Step ${soK} / ${soSt.length-1}`;
+  [...$("soCode").children].forEach((d,i)=>d.className=i===s.line&&soK>0?"hl":"");
+}
+function soShow(id){
+  soId=id;const e=SO[id];$("so").hidden=false;
+  $("soT").textContent=e.t;$("soD").textContent=e.d;$("soC").textContent=e.c;
+  $("soI").value="33,10,55,26,17,42,24";
+  $("soCode").replaceChildren(...e.code.map(t=>{const d=document.createElement("div");d.textContent=t||" ";return d}));
+  $("soNav").innerHTML="More Sorting animations: "+Object.keys(SO).map(k=>`<a class="back" href="#${k}">${esc(SO[k].t)}</a>`).join(", ")+', <a class="back" href="#p2-quick-sort">Quick Sort</a>.';
+  soRun();
+}
+$("soLoad").onclick=soRun;
+$("soRand").onclick=()=>{$("soI").value=Array.from({length:8},()=>5+Math.floor(Math.random()*95)).join(",");soRun()};
+$("soPrev").onclick=()=>{soStop();soDraw(soK-1)};$("soNext").onclick=()=>{soStop();soDraw(soK+1)};
+$("soSeek").oninput=e=>{soStop();soDraw(+e.target.value)};
+$("soPlay").onclick=()=>{if(soT)return soStop();if(soK===soSt.length-1)soDraw(0);$("soPlay").textContent="Pause";soT=setInterval(()=>{soDraw(soK+1);if(soK===soSt.length-1)soStop()},+$("soSpd").value)};
+const CX=[["O(1)",n=>1,"#0d9488"],["O(log n)",n=>Math.log2(n),"#2563eb"],["O(n)",n=>n,"#6d5bd0"],["O(n log n)",n=>n*Math.log2(n),"#d97706"],["O(n²)",n=>n*n,"#dc2626"],["O(2ⁿ)",n=>2**n,"#9d174d"]];
+const cell=(v,i,cls,lb)=>`<div class="c ${cls||""}"><b>${v}</b><small>${i}</small><em>${lb||""}</em></div>`;
+const rowsHTML=rows=>rows.map(r=>`<div class="tr"><b>${r.h}</b><div class="nodes">${r.n.map(x=>`<div class="nd ${x.c||""}">${x.t}</div>`).join("")}</div><span class="rc">${r.s||""}</span></div>`).join("");
+const CP={
+"c1-big-o-notation":{t:"Big O Notation",d:"Big O describes how the number of operations grows as the input size n grows. It ignores constants and keeps the dominant term.",c:"Rules of thumb: drop constants (O(2n) = O(n)), keep the largest term (O(n² + n) = O(n²)), and use worst case unless stated otherwise.",
+code:["int first(vector<int>& a) { return a[0]; }                    // O(1)","for (int i = n; i > 1; i /= 2) work();                        // O(log n)","for (int i = 0; i < n; i++) work();                           // O(n)","for (int i = 0; i < n; i++)                                   // O(n log n)","  for (int j = n; j > 1; j /= 2) work();","for (int i = 0; i < n; i++)                                   // O(n²)","  for (int j = 0; j < n; j++) work();","int fib(int n) { return n < 2 ? n : fib(n-1) + fib(n-2); }    // O(2ⁿ)"],
+gen:S=>{const L=[[0],[1],[2],[3,4],[5,6],[7]],M=["Constant time: the work does not depend on n. Reading a[0] costs one step for any array size.","Logarithmic: each step halves the input. With n = 16 that is only 4 steps. Binary search works like this.","Linear: one pass over the input. Doubling n doubles the work.","Linearithmic: n steps, each doing log n work. Merge sort and heap sort live here.","Quadratic: nested loops over the input. Doubling n multiplies the work by 4.","Exponential: the work doubles with every extra element. Naive recursive Fibonacci is impractical beyond n ≈ 40."];
+const pts=f=>Array.from({length:16},(_,i)=>`${30+i/15*260},${170-Math.min(f(i+1),100)/100*150}`).join(" ");
+const html=k=>`<svg viewBox="0 0 320 190" style="width:100%;max-width:520px"><line x1="30" y1="170" x2="300" y2="170" stroke="#9aa6bd"/><line x1="30" y1="20" x2="30" y2="170" stroke="#9aa6bd"/><text x="300" y="186" font-size="11" text-anchor="end" fill="#5f6b82">input size n (1 to 16)</text><text x="4" y="14" font-size="11" fill="#5f6b82">operations (clipped at 100)</text>${CX.slice(0,k).map((c,j)=>`<polyline fill="none" stroke="${c[2]}" stroke-width="${j===k-1?3.5:1.8}" opacity="${j===k-1?1:.5}" points="${pts(c[1])}"/>`).join("")}</svg><div>${CX.slice(0,k).map(c=>`<span style="color:${c[2]};font-weight:600;margin-right:14px;white-space:nowrap">${c[0]}: ${Math.round(c[1](16)).toLocaleString("en-US")} ops at n = 16</span>`).join("")}</div>`;
+S([],"Press Next to compare the most common growth rates, from fastest to slowest.",html(0));
+CX.forEach((c,k)=>S(L[k],`${c[0]}. ${M[k]}`,html(k+1)))}},
+"c1-recurrence-relation":{t:"Recurrence Relation",d:"A recurrence defines the cost of a problem in terms of the cost of smaller subproblems. Here is merge sort: T(n) = 2T(n/2) + n.",c:"Master theorem: T(n) = aT(n/b) + O(n^d). Here a = 2, b = 2, d = 1, so a = b^d and T(n) = O(n log n).",
+code:["void mergeSort(vector<int>& a, int lo, int hi) {   // T(n)","  if (lo >= hi) return;                             // T(1) = O(1)","  int mid = lo + (hi - lo) / 2;","  mergeSort(a, lo, mid);                            // T(n/2)","  mergeSort(a, mid + 1, hi);                        // T(n/2)","  merge(a, lo, mid, hi);                            // O(n)","}"],
+gen:S=>{const N=16,rows=[];const html=(cur)=>rowsHTML(rows.map((r,i)=>({...r,n:r.n.map(x=>({...x,c:i===cur?"on":""}))})));
+S([3,4,5],"Merge sort splits the array into two halves (2 × T(n/2)) and merges them (n work): T(n) = 2T(n/2) + n, with T(1) = 1. Unroll it into a recursion tree with n = 16.","");
+let total=0;
+for(let d=0;d<5;d++){const cnt=2**d,sz=N>>d;total+=cnt*sz;rows.push({h:`Level ${d}`,n:Array.from({length:cnt},()=>({t:`T(${sz})`})),s:`${cnt} × ${sz} = ${N}`});
+S(d===4?[1]:[3,4,5],d===4?`Level 4: subproblems have size 1, the base case T(1) = 1. Cost: ${cnt} × 1 = ${N}.`:`Level ${d}: ${cnt} subproblem${cnt>1?"s":""} of size ${sz}. Merging costs ${cnt} × ${sz} = ${N}. Running total: ${total}.`,html(d))}
+S([0],`Every level costs n = ${N}, and there are log₂n + 1 = 5 levels. Total = ${N} × 5 = ${total}, so T(n) = O(n log n).`,html(-1))}},
+"c1-recursion-call-stack":{t:"Recursion Call Stack",d:"Every function call pushes a frame onto the call stack. Frames wait for their callee, and are popped when it returns.",c:"Time O(n) and space O(n): the stack holds n frames at the deepest point. Missing base case means stack overflow.",l:"n (1 to 7)",v:"4",chk:v=>v.length===1&&v[0]>=1&&v[0]<=7&&Number.isInteger(v[0]),err:"Enter one whole number from 1 to 7.",
+code:["int factorial(int n) {","  if (n <= 1) return 1;","  int sub = factorial(n - 1);","  return n * sub;","}"],
+gen:(S,v)=>{const st=[];const R=()=>`<div class="note">top of the stack</div>`+st.slice().reverse().map((f,i)=>`<div class="fr${i===0?" top":""}"><b>factorial(${f.k})</b> <small>${f.note}</small></div>`).join("")+`<div class="note">bottom of the stack: main()</div>`;
+const f=k=>{st.push({k,note:"running"});S([0],`Call factorial(${k}). A new frame is pushed.`,R());
+if(k<=1){S([1],`n = ${k}, the base case. Return 1 without recursing.`,R());st.pop();if(st.length)st[st.length-1].note="received 1";S([4],`Pop factorial(${k}). It returns 1.`,R());return 1}
+st[st.length-1].note=`waiting for factorial(${k-1})`;S([2],`n = ${k}: calling factorial(${k-1}). This frame waits.`,R());
+const r=f(k-1);st[st.length-1].note=`${k} × ${r} = ${k*r}`;S([3],`Back in factorial(${k}): ${k} × ${r} = ${k*r}.`,R());st.pop();if(st.length)st[st.length-1].note=`received ${k*r}`;S([4],`Pop factorial(${k}). It returns ${k*r}.`,R());return k*r};
+const r=f(v[0]);S([4],`factorial(${v[0]}) = ${r}. The stack is empty again.`,R())}},
+"c1-divide-and-conquer":{t:"Divide And Conquer",d:"Divide the problem into smaller subproblems, conquer each one (solve it recursively), then combine the answers. Example: finding the maximum.",c:"T(n) = 2T(n/2) + O(1) gives O(n) time and O(log n) recursion space. Merge sort, quick sort and binary search follow the same pattern.",l:"Array (2 to 8 numbers)",v:"7,3,9,2,8,1,5,6",chk:v=>v.length>=2&&v.length<=8,err:"Enter 2 to 8 numbers separated by commas.",
+code:["int maxDC(vector<int>& a, int lo, int hi) {","  if (lo == hi) return a[lo];               // conquer: base case","  int mid = lo + (hi - lo) / 2;             // divide","  int left = maxDC(a, lo, mid);","  int right = maxDC(a, mid + 1, hi);","  return max(left, right);                  // combine","}"],
+gen:(S,a)=>{const nodes=[];const R=cur=>{const rows=[];nodes.forEach((n,i)=>{(rows[n.d]=rows[n.d]||{h:["Whole","Halves","Quarters","Single"][n.d]||`Level ${n.d}`,n:[]}).n.push({t:`[${n.lo}..${n.hi}]${n.v!==undefined?`<br><b>max ${n.v}</b>`:""}`,c:i===cur?"on":n.v!==undefined?"ok":""})});return rowsHTML(rows.filter(Boolean))+`<div class="note">Array: ${a.join(", ")}</div>`};
+const f=(lo,hi,d)=>{const n={d,lo,hi};nodes.push(n);const id=nodes.length-1;
+if(lo===hi){n.v=a[lo];S([1],`[${lo}..${hi}] has one element. Conquer: the max is ${n.v}.`,R(id));return n.v}
+const mid=(lo+hi)>>1;S([2],`Divide [${lo}..${hi}] at mid = ${mid} into [${lo}..${mid}] and [${mid+1}..${hi}].`,R(id));
+const l=f(lo,mid,d+1),r=f(mid+1,hi,d+1);n.v=Math.max(l,r);S([5],`Combine: max(${l}, ${r}) = ${n.v} for [${lo}..${hi}].`,R(id));return n.v};
+const r=f(0,a.length-1,0);S([5],`The maximum of the whole array is ${r}.`,R(0))}},
+"c1-memoization-vs-tabulation":{t:"Memoization Vs Tabulation",d:"Both fix overlapping subproblems. Memoization is top-down: recurse and cache results. Tabulation is bottom-up: fill a table from the base cases.",c:"Naive Fibonacci is O(2ⁿ). Both techniques are O(n) time. Memoization uses O(n) stack plus cache, and only solves needed states. Tabulation uses a loop, no recursion, and can be reduced to O(1) space.",l:"n (2 to 10)",v:"6",chk:v=>v.length===1&&v[0]>=2&&v[0]<=10&&Number.isInteger(v[0]),err:"Enter one whole number from 2 to 10.",
+code:["// Memoization (top-down)","int fibMemo(int n, vector<int>& memo) {","  if (n <= 1) return n;","  if (memo[n] != -1) return memo[n];","  return memo[n] = fibMemo(n - 1, memo) + fibMemo(n - 2, memo);","}","","// Tabulation (bottom-up)","int fibTab(int n) {","  vector<int> dp(n + 1);","  dp[0] = 0; dp[1] = 1;","  for (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];","  return dp[n];","}"],
+gen:(S,v)=>{const n=v[0],t=[];for(let i=0;i<=n;i++)t[i]=i<2?i:undefined;
+const R=(cur,hd,info)=>`<p><b>${hd}</b> ${info||""}</p><div style="display:flex;gap:4px;overflow-x:auto">${t.map((x,i)=>cell(x===undefined?"?":x,i,(x===undefined?"dim ":"")+(i===cur?"mid ":"")+(x!==undefined&&i>1?"res":""),`fib(${i})`)).join("")}</div>`;
+let calls=0,hits=0;const naive=(()=>{let a=1,b=1;for(let i=2;i<=n;i++)[a,b]=[b,a+b+1];return b})();
+const f=k=>{calls++;const I=`Calls so far: ${calls}, cache hits: ${hits}`;
+if(k<=1){S([2],`fib(${k}) is a base case: return ${k}.`,R(k,"Memoization",I));return k}
+if(t[k]!==undefined){hits++;S([3],`fib(${k}) is already cached: return ${t[k]} without recomputing.`,R(k,"Memoization",`Calls so far: ${calls}, cache hits: ${hits}`));return t[k]}
+S([4],`fib(${k}) is not cached. Compute fib(${k-1}) + fib(${k-2}).`,R(k,"Memoization",I));
+const r=f(k-1)+f(k-2);t[k]=r;S([4],`Store memo[${k}] = ${r}.`,R(k,"Memoization",`Calls so far: ${calls}, cache hits: ${hits}`));return r};
+f(n);S([4],`Memoization finished with ${calls} calls. Plain recursion would need ${naive}.`,R(n,"Memoization",`Calls: ${calls}, cache hits: ${hits}`));
+for(let i=2;i<=n;i++)t[i]=undefined;
+S([9,10],`Tabulation: create dp[0..${n}] and set the base cases dp[0] = 0, dp[1] = 1.`,R(-1,"Tabulation"));
+for(let i=2;i<=n;i++){t[i]=t[i-1]+t[i-2];S([11],`dp[${i}] = dp[${i-1}] + dp[${i-2}] = ${t[i-1]} + ${t[i-2]} = ${t[i]}.`,R(i,"Tabulation"))}
+S([12],`fib(${n}) = ${t[n]}. The loop visited each state exactly once, with no recursion.`,R(n,"Tabulation"))}}
+};
+let cpId="",cpSt=[],cpK=0,cpT=null;
+function cpStop(){clearInterval(cpT);cpT=null;$("cpPlay").textContent="Play"}
+function cpRun(){
+  const e=CP[cpId],v=e.l?$("cpI").value.split(",").map(s=>s.trim()).filter(Boolean).map(Number):[];
+  cpStop();
+  if(e.l&&(v.some(isNaN)||!e.chk(v))){$("cpMsg").textContent=e.err;return}
+  cpSt=[];e.gen((line,msg,html)=>cpSt.push({line,msg,html}),v);
+  $("cpSeek").max=cpSt.length-1;cpDraw(0);
+}
+function cpDraw(n){
+  cpK=Math.max(0,Math.min(n,cpSt.length-1));const s=cpSt[cpK];
+  $("cpView").innerHTML=s.html;$("cpMsg").textContent=s.msg;$("cpSeek").value=cpK;$("cpCount").textContent=`Step ${cpK+1} / ${cpSt.length}`;
+  [...$("cpCode").children].forEach((d,i)=>d.className=s.line.includes(i)?"hl":"");
+}
+function cpShow(id){
+  cpId=id;const e=CP[id];$("cp").hidden=false;
+  $("cpT").textContent=e.t;$("cpD").textContent=e.d;$("cpC").textContent=e.c;
+  $("cpIn").hidden=!e.l;if(e.l){$("cpL").textContent=e.l+":";$("cpI").value=e.v}
+  $("cpCode").replaceChildren(...e.code.map(t=>{const d=document.createElement("div");d.textContent=t||" ";return d}));
+  $("cpNav").innerHTML="More Fundamentals: "+Object.keys(CP).map(k=>`<a class="back" href="#${k}">${esc(CP[k].t)}</a>`).join(", ")+".";
+  cpRun();
+}
+$("cpLoad").onclick=cpRun;
+$("cpPrev").onclick=()=>{cpStop();cpDraw(cpK-1)};$("cpNext").onclick=()=>{cpStop();cpDraw(cpK+1)};
+$("cpSeek").oninput=e=>{cpStop();cpDraw(+e.target.value)};
+$("cpPlay").onclick=()=>{if(cpT)return cpStop();if(cpK===cpSt.length-1)cpDraw(0);$("cpPlay").textContent="Pause";cpT=setInterval(()=>{cpDraw(cpK+1);if(cpK===cpSt.length-1)cpStop()},+$("cpSpd").value)};
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function detail(t,n,g,items,i){
+  const[name,d]=items[i].split("~"),c=t==="c";
+  const link=j=>`#${t}${n}-${slug(items[j].split("~")[0])}`;
+  $("page").innerHTML=`<p><a class="back" href="#${c?"concepts":"problems"}">← ${c?"DSA Concepts":"DSA Problems"}</a> / ${esc(g[0])}</p><h1>${esc(name)}</h1><p class="sub">${c?"Concept":"Problem"} ${i+1} of ${items.length} in ${esc(g[0])}${d?", "+D[d]:""}</p><section class="grp"><h2>${esc(g[0])}</h2><p>${esc(g[1])}</p><p class="note">The ${c?"concept animation":"step-by-step visualization with C++ code"} for ${esc(name)} is not built yet.</p></section><div class="row">${i>0?`<a class="back" href="${link(i-1)}">← ${esc(items[i-1].split("~")[0])}</a>`:""}<span style="flex:1"></span>${i<items.length-1?`<a class="back" href="${link(i+1)}">${esc(items[i+1].split("~")[0])} →</a>`:""}</div>`;
+  $("page").hidden=false}
+/* Quick Sort visualizer */
+const code=["void quickSort(vector<int>& a, int lo, int hi) {","  if (lo >= hi) return;","  int pivot = a[hi], i = lo;","  for (int j = lo; j < hi; j++)","    if (a[j] <= pivot)","      swap(a[i++], a[j]);","  swap(a[i], a[hi]);","  quickSort(a, lo, i - 1);","  quickSort(a, i + 1, hi);","}"];
+code.forEach(t=>{const d=document.createElement("div");d.textContent=t;$("code").append(d)});
+let steps=[],k=0,timer=null;
+function build(src){
+  const a=[...src],done=new Set();steps=[];
+  const add=(line,msg,o={})=>steps.push({a:[...a],done:new Set(done),line,msg,...o});
+  const sw=(x,y)=>[a[x],a[y]]=[a[y],a[x]];
+  function qs(lo,hi){
+    if(lo>=hi){if(lo===hi){done.add(lo);add(1,`Range holds only ${a[lo]}, so it is already in place.`,{lo,hi})}return}
+    const p=a[hi];let i=lo;
+    add(2,`Pick ${p} as the pivot for range [${lo}..${hi}].`,{lo,hi,p:hi,i});
+    for(let j=lo;j<hi;j++){
+      add(4,`Compare ${a[j]} with pivot ${p}.`,{lo,hi,p:hi,i,j});
+      if(a[j]<=p){const m=`${a[j]} ≤ ${p}: move ${a[j]} to index ${i}.`;sw(i,j);i++;add(5,m,{lo,hi,p:hi,i,j})}
+    }
+    sw(i,hi);done.add(i);
+    add(6,`Place pivot ${p} at index ${i}. It is now in its final position.`,{lo,hi,i});
+    qs(lo,i-1);qs(i+1,hi);
+  }
+  add(0,"Press Play or Next to start.");
+  qs(0,a.length-1);add(0,"Done: the array is sorted.");
+  $("seek").max=steps.length-1;
+  $("bars").dataset.max=Math.max(...a,1);
+  $("bars").replaceChildren(...a.map(()=>{const d=document.createElement("div");d.append(document.createElement("span"));return d}));
+  stop();show(0);
+}
+function show(n){
+  k=Math.max(0,Math.min(n,steps.length-1));const s=steps[k];
+  [...$("bars").children].forEach((el,x)=>{
+    el.style.height=Math.max(4,s.a[x]/$("bars").dataset.max*200)+"px";el.firstChild.textContent=s.a[x];
+    let c="b";
+    if(s.lo!==undefined&&(x<s.lo||x>s.hi))c+=" out";
+    if(s.i!==undefined&&x>=s.lo&&x<s.i)c+=" low";
+    if(x===s.j)c+=" scan";if(x===s.p)c+=" pivot";if(s.done.has(x))c+=" done";
+    el.className=c});
+  $("msg").textContent=s.msg;$("seek").value=k;$("count").textContent=`Step ${k} / ${steps.length-1}`;
+  [...$("code").children].forEach((d,x)=>d.className=x===s.line?"hl":"");
+}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="Play"}
+function start(){if(k===steps.length-1)show(0);$("play").textContent="Pause";timer=setInterval(()=>{show(k+1);if(k===steps.length-1)stop()},+$("spd").value)}
+$("play").onclick=()=>timer?stop():start();
+$("prev").onclick=()=>{stop();show(k-1)};$("next").onclick=()=>{stop();show(k+1)};
+$("seek").oninput=e=>{stop();show(+e.target.value)};
+$("spd").onchange=()=>{if(timer){stop();start()}};
+function load(){
+  const v=$("in").value.split(",").map(t=>t.trim()).filter(Boolean).map(Number);
+  if(v.length<2||v.length>20||v.some(x=>!Number.isInteger(x)||x<0||x>999)){stop();$("msg").textContent="Enter 2 to 20 whole numbers between 0 and 999, separated by commas.";return}
+  build(v);
+}
+$("load").onclick=load;$("pre").onchange=e=>{$("in").value=e.target.value;load()};
+$("in").value=$("pre").value;load();route();
+</script>
+</body>
+</html>
