@@ -118,6 +118,7 @@ pre div{padding:0 8px;white-space:pre}pre .hl{background:#dbe7ff}
 <script>
 const $=id=>document.getElementById(id);
 const SHOW_CONCEPTS=false;
+const HIDDEN=[1,4,5,8,9,10,11,15,17,21,22,23,24,25,26];
 const LIVE={"p2-quick-sort":1};
 const C=[
 ["Fundamentals","Big-O, recursion and the core ideas every other topic builds on.","Big O Notation|Recurrence Relation|Recursion Call Stack|Divide And Conquer|Memoization Vs Tabulation"],
@@ -165,7 +166,7 @@ let tab="problems";
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function renderList(){
   const q=$("q").value.trim().toLowerCase();
-  const html=(tab==="concepts"?C.map(g=>[g[0],g[1],g[2].split("|")]):P.map(g=>[g[0],g[1]+" ("+g[2]+" problems)",g[3]?g[3].split("|"):[]])).map((g,gi)=>{
+  const html=(tab==="concepts"?C.map(g=>[g[0],g[1],g[2].split("|")]):P.map(g=>[g[0],g[1]+" ("+g[2]+" problems)",g[3]?g[3].split("|"):[]])).map((g,gi)=>{if(tab==="problems"&&HIDDEN.includes(gi+1))return"";
     const items=g[2].map((t,i)=>{const[n,d]=t.split("~");return{n,d,i}}).filter(x=>!q||x.n.toLowerCase().includes(q)||g[0].toLowerCase().includes(q));
     if(q&&!items.length&&!g[0].toLowerCase().includes(q))return"";
     const li=items.map(x=>{const id=(tab==="concepts"?"c":"p")+(gi+1)+"-"+slug(x.n);const nm=`<a href="#${id}"${LIVE[id]||BS[id]||SO[id]||CP[id]?"":' class="soon"'}>${esc(x.n)}</a>`;return`<li><i>${String(x.i+1).padStart(2,"0")}</i>${nm}${x.d?`<span class="tag">${D[x.d]}</span>`:""}</li>`}).join("");
@@ -177,7 +178,7 @@ function renderList(){
 $("t1").onclick=()=>{location.hash="concepts"};$("t2").onclick=()=>{location.hash="problems"};
 $("q").oninput=renderList;
 function route(){
-  let h=location.hash.slice(1);if(!SHOW_CONCEPTS&&(h==="concepts"||/^c\d+-/.test(h)||(CP[h]&&!CP[h].g))){h="problems";try{history.replaceState(null,"","#problems")}catch(e){}}
+  let h=location.hash.slice(1);{const mm=/^p(\d+)-/.exec(h);if(mm&&HIDDEN.includes(+mm[1])){location.hash="problems";return}}if(!SHOW_CONCEPTS&&(h==="concepts"||/^c\d+-/.test(h)||(CP[h]&&!CP[h].g))){h="problems";try{history.replaceState(null,"","#problems")}catch(e){}}
   const m=/^([cp])(\d+)-/.exec(h);
   if(m){const g=(m[1]==="c"?C:P)[m[2]-1];const items=g?(m[1]==="c"?g[2]:g[3]||"").split("|"):[];const i=items.findIndex(t=>m[1]+m[2]+"-"+slug(t.split("~")[0])===h);
     if(i>=0){stop();$("home").hidden=true;window.scrollTo(0,0);$("bs").hidden=true;bsStop();$("so").hidden=true;soStop();$("cp").hidden=true;cpStop();if(h==="p2-quick-sort"){$("viz").hidden=false;$("page").hidden=true}else if(CP[h]){$("viz").hidden=true;$("page").hidden=true;cpShow(h)}else if(SO[h]){$("viz").hidden=true;$("page").hidden=true;soShow(h)}else if(BS[h]){$("viz").hidden=true;$("page").hidden=true;bsShow(h)}else{$("viz").hidden=true;detail(m[1],+m[2],g,items,i)}return}}
@@ -1054,7 +1055,57 @@ for(let i=0;i<s.length;i++){const c=s[i];
 if(c==="("){st.push("(");best=Math.max(best,st.length);S([3],`( opens a bracket: depth becomes ${st.length}. Max depth so far: ${best}.`,sv(s,i,st,I()))}
 else if(c===")"){st.pop();S([4],`) closes a bracket: depth drops to ${st.length}.`,sv(s,i,st,I()))}
 else S([2],`${c} is not a parenthesis, so ignore it.`,sv(s,i,st,I()))}
-S([6],`The maximum nesting depth is ${best}.`,sv(s,-1,st,I()))}}
+S([6],`The maximum nesting depth is ${best}.`,sv(s,-1,st,I()))}},
+"p13-remove-duplicate-letters":{g:"Stack",t:"Remove Duplicate Letters",d:"Remove duplicate letters so every letter appears once, and the result is the smallest in alphabetical order among all possible results. A monotonic stack drops larger letters whenever a smaller one arrives and they can be re-added later.",c:"Time O(n), space O(1) for 26 letters. A letter on the stack may be popped only if it appears again later in the string, which is why the last index of every letter is recorded first.",l:"Lowercase string",v:"cbacdcbc",txt:1,chk:(v,raw)=>/^[a-z]{1,14}$/.test(raw.trim()),err:"Enter 1 to 14 lowercase letters. Example: cbacdcbc",
+code:["string removeDuplicateLetters(string s) {","  int last[26] = {};","  bool inStack[26] = {};","  for (int i = 0; i < s.size(); i++) last[s[i] - 'a'] = i;","  string st;","  for (int i = 0; i < s.size(); i++) {","    char c = s[i];","    if (inStack[c - 'a']) continue;","    while (!st.empty() && st.back() > c && last[st.back() - 'a'] > i) {","      inStack[st.back() - 'a'] = false;","      st.pop_back();","    }","    st.push_back(c);","    inStack[c - 'a'] = true;","  }","  return st;","}"],
+gen:(S,v,raw)=>{const s=raw.trim().split(""),st=[],last={},inS={};s.forEach((c,i)=>last[c]=i);
+S([1,3],"Record the last index of every letter. A letter on the stack may be popped only if it appears again later.",sv(s,-1,st,`last index: ${Object.keys(last).sort().map(c=>c+" → "+last[c]).join(", ")}`));
+for(let i=0;i<s.length;i++){const c=s[i];
+if(inS[c]){S([7],`${c} is already in the stack, so skip it. The earlier copy gives a smaller result.`,sv(s,i,st));continue}
+while(st.length&&st[st.length-1]>c&&last[st[st.length-1]]>i){const t=st.pop();inS[t]=false;S([8,9,10],`${t} is larger than ${c}, and ${t} appears again later (last at index ${last[t]}). Pop ${t}; it can be added again later.`,sv(s,i,st))}
+const top=st[st.length-1],blk=st.length&&top>c;st.push(c);inS[c]=true;S([12,13],`Push ${c}.${blk?` The earlier ${top} is larger than ${c} but never appears again, so it has to stay.`:""}`,sv(s,i,st))}
+S([15],`Result: ${st.join("")}.`,sv(s,-1,st,`Result: ${st.join("")}`))}},
+"p13-basic-calculator-ii":{g:"Stack",t:"Basic Calculator II",d:"Evaluate an expression with + - * / and non-negative integers, without parentheses. Multiplication and division are applied immediately to the top of the stack, while + and - push a signed number.",c:"Time O(n), space O(n). The stack holds terms that will be added at the end, so operator precedence is handled without parsing. Division truncates toward zero. Enter the expression without spaces.",l:"Expression",v:"3+2*2-6/4",txt:1,chk:(v,raw)=>{const s=raw.trim();if(!/^\d+([+\-*\/]\d+)*$/.test(s)||s.length>17)return false;const t=s.split(/([+\-*\/])/);for(let i=1;i<t.length;i+=2)if(t[i]==="/"&&+t[i+1]===0)return false;return true},err:"Enter an expression of up to 17 characters with integers and + - * / (no spaces, no division by zero). Example: 3+2*2-6/4",
+code:["int calculate(string s) {","  stack<int> st;","  int num = 0;","  char op = '+';","  for (int i = 0; i < s.size(); i++) {","    char c = s[i];","    if (isdigit(c)) num = num * 10 + (c - '0');","    if ((!isdigit(c) && c != ' ') || i == s.size() - 1) {","      if (op == '+') st.push(num);","      else if (op == '-') st.push(-num);","      else if (op == '*') { int t = st.top(); st.pop(); st.push(t * num); }","      else { int t = st.top(); st.pop(); st.push(t / num); }","      op = c;","      num = 0;","    }","  }","  int sum = 0;","  while (!st.empty()) { sum += st.top(); st.pop(); }","  return sum;","}"],
+gen:(S,v,raw)=>{const s=raw.trim().split(""),st=[];let num=0,op="+";const I=()=>`num = ${num}, pending operator = ${op}`;
+S([1,2,3],"The stack holds the terms that are added at the end. * and / are applied at once to the top term, while + and - push a signed number.",sv(s,-1,st,I()));
+for(let i=0;i<s.length;i++){const c=s[i],dg=c>="0"&&c<="9";
+if(dg){num=num*10+(+c);S([6],`${c} is a digit: num = ${num}.`,sv(s,i,st,I()))}
+if(!dg||i===s.length-1){let m;
+if(op==="+"){st.push(num);m=`The pending operator is +, so push ${num}.`}
+else if(op==="-"){st.push(-num);m=`The pending operator is −, so push ${-num}.`}
+else if(op==="*"){const t=st.pop();st.push(t*num);m=`The pending operator is *: pop ${t} and push ${t} × ${num} = ${t*num}.`}
+else{const t=st.pop(),r=Math.trunc(t/num);st.push(r);m=`The pending operator is /: pop ${t} and push ${t} ÷ ${num} = ${r} (truncated toward zero).`}
+op=c;num=0;S([7,8,9,10,11,12,13],`${dg?"End of the string. ":c+" is an operator. "}${m}${dg?"":` ${c} becomes the pending operator.`}`,sv(s,i,st,I()))}}
+const sum=st.reduce((a,b)=>a+b,0);S([16,17,18],`Add everything on the stack: ${st.join(" + ")||"0"} = ${sum}.`,sv(s,-1,st,`Result: ${sum}`))}},
+"p13-decode-string":{g:"Stack",t:"Decode String",d:"Decode strings of the form k[encoded], which means encoded repeated k times, including nested groups such as 3[a2[c]]. Two stacks save the repeat count and the text built before each [.",c:"Time O(output length), space O(output length + depth). At [ the state is saved; at ] the current text is repeated and appended to the saved text. Use digits, lowercase letters and brackets.",l:"Encoded string",v:"3[a2[c]]",txt:1,chk:(v,raw)=>{const s=raw.trim();if(!/^[a-z0-9\[\]]{1,20}$/.test(s))return false;const cn=[],pr=[];let cur="",k=null,kk=0;for(const c of s){if(c>="0"&&c<="9"){kk=kk*10+(+c);k=true}else if(c==="["){if(!k||kk<1)return false;cn.push(kk);pr.push(cur);cur="";kk=0;k=null}else if(c==="]"){if(!cn.length||k)return false;cur=pr.pop()+cur.repeat(cn.pop());if(cur.length>60)return false}else{if(k)return false;cur+=c}}return !cn.length&&!k&&cur.length>0},err:"Enter a valid encoded string (up to 20 characters, every number followed by [ ], result up to 60 characters). Example: 3[a2[c]]",
+code:["string decodeString(string s) {","  stack<int> counts;","  stack<string> parts;","  string cur;","  int k = 0;","  for (char c : s) {","    if (isdigit(c)) {","      k = k * 10 + (c - '0');","    } else if (c == '[') {","      counts.push(k);","      parts.push(cur);","      k = 0;","      cur = \"\";","    } else if (c == ']') {","      string prev = parts.top(); parts.pop();","      int times = counts.top(); counts.pop();","      while (times--) prev += cur;","      cur = prev;","    } else {","      cur += c;","    }","  }","  return cur;","}"],
+gen:(S,v,raw)=>{const s=raw.trim().split(""),cnt=[],parts=[];let cur="",k=0;const stk=()=>cnt.map((c,i)=>`${c}×"${parts[i]}"`),V=(i,info)=>sv(s,i,stk(),`${info?info+" | ":""}cur = "${cur}", k = ${k}`);
+S([1,2,3,4],"cur is the text being built. At [ the repeat count and the text so far are saved on stacks. At ] cur is repeated and appended to the saved text.",V(-1));
+for(let i=0;i<s.length;i++){const c=s[i];
+if(c>="0"&&c<="9"){k=k*10+(+c);S([6,7],`${c} is a digit: k = ${k}.`,V(i))}
+else if(c==="["){const kk=k,pc=cur;cnt.push(k);parts.push(cur);k=0;cur="";S([8,9,10,11,12],`[ starts a group: save k = ${kk} and the text so far ("${pc}") on the stacks, then reset k and cur.`,V(i))}
+else if(c==="]"){const p=parts.pop(),t=cnt.pop(),old=cur;cur=p+old.repeat(t);S([13,14,15,16,17],`] ends the group: repeat "${old}" ${t} time${t>1?"s":""} and append it to "${p}". Now cur = "${cur}".`,V(i))}
+else{cur+=c;S([19],`${c} is a letter: append it. cur = "${cur}".`,V(i))}}
+S([22],`Result: ${cur}.`,V(-1,`Result: ${cur}`))}},
+"p13-next-greater-element-ii":{g:"Stack",t:"Next Greater Element II",d:"In a circular array, find the next greater value for every element, searching forward and wrapping around. Walk the array twice with a monotonic stack of indexes.",c:"Time O(n) because each index is pushed once and popped at most once, even though 2n steps are made. Space O(n). Indexes are pushed only during the first pass.",l:"Circular array",v:"1,2,3,4,3",chk:v=>v.length>=1&&v.length<=8&&v.every(Number.isInteger),err:"Enter 1 to 8 whole numbers.",
+code:["vector<int> nextGreaterElements(vector<int>& nums) {","  int n = nums.size();","  vector<int> res(n, -1);","  stack<int> st;","  for (int i = 0; i < 2 * n; i++) {","    int x = nums[i % n];","    while (!st.empty() && x > nums[st.top()]) {","      res[st.top()] = x;","      st.pop();","    }","    if (i < n) st.push(i);","  }","  return res;","}"],
+gen:(S,a)=>{const n=a.length,res=Array(n).fill(-1),st=[];
+const V=(i,pass)=>Tt("nums (the array is circular)")+ar(a,lab({now:i>=0?i%n:-1}),i>=0?[i%n]:[])+Tt("stack of indexes (top on the right)")+(st.length?ar(st.map(j=>j+": "+a[j]),lab({top:st.length-1})):`<p class="note">(empty)</p>`)+Tt("answer so far")+ar(res,{},[],res.map((x,k)=>x!==-1?k:-1).filter(k=>k>=0),pass||"");
+S([3],"Walk the array twice (2n steps) to simulate the circle. The stack holds indexes still waiting for a greater value.",V(-1));
+for(let i=0;i<2*n;i++){const x=a[i%n],pass=i<n?"first pass":"second pass (wrapping around)";let popped=false;
+while(st.length&&x>a[st[st.length-1]]){const j=st.pop();res[j]=x;popped=true;S([6,7,8],`${x} > ${a[j]}: the next greater element of index ${j} is ${x}. Pop it.`,V(i,pass))}
+if(i<n){st.push(i);S([10],`Push index ${i} (${x}).`,V(i,pass))}else if(!popped)S([5],`${x} (index ${i%n}) resolves nothing. Indexes are pushed only during the first pass.`,V(i,pass))}
+S([12],`Result: ${res.join(", ")}. Indexes still on the stack have no greater value anywhere, so they stay -1.`,V(-1,"done"))}},
+"p13-asteroid-collision":{g:"Stack",t:"Asteroid Collision",d:"Asteroids move along a line: positive values go right, negative values go left, and the absolute value is the size. When two meet, the smaller one explodes (equal sizes both explode). Return the survivors.",c:"Time O(n), space O(n). A collision only happens when a left-moving asteroid meets a right-moving asteroid on top of the stack, so the stack holds the survivors so far.",l:"Asteroids",v:"5,10,-5",chk:v=>v.length>=1&&v.length<=12&&v.every(x=>Number.isInteger(x)&&x!==0&&Math.abs(x)<=99),err:"Enter 1 to 12 non-zero whole numbers (absolute value up to 99). Example: 5,10,-5",
+code:["vector<int> asteroidCollision(vector<int>& asteroids) {","  vector<int> st;","  for (int a : asteroids) {","    bool alive = true;","    while (alive && a < 0 && !st.empty() && st.back() > 0) {","      if (st.back() < -a) st.pop_back();","      else {","        if (st.back() == -a) st.pop_back();","        alive = false;","      }","    }","    if (alive) st.push_back(a);","  }","  return st;","}"],
+gen:(S,a)=>{const st=[];S([1],"Positive asteroids move right and negative ones move left. A collision only happens when a left-moving asteroid meets a right-moving one on top of the stack.",sv(a,-1,st));
+for(let i=0;i<a.length;i++){const x=a[i];let alive=true;
+while(alive&&x<0&&st.length&&st[st.length-1]>0){const t=st[st.length-1];
+if(t<-x){st.pop();S([4,5],`${x} meets ${t}: ${t} is smaller than ${-x}, so ${t} explodes. Keep checking.`,sv(a,i,st))}
+else{if(t===-x){st.pop();S([4,7,8],`${x} meets ${t}: equal sizes, so both explode.`,sv(a,i,st))}else S([4,8],`${x} meets ${t}: ${t} is bigger, so ${x} explodes.`,sv(a,i,st));alive=false}}
+if(alive){st.push(x);S([11],x>0?`${x} moves right, so it cannot collide with anything yet: push it.`:`${x} moves left but has no right-moving asteroid in front of it now: it survives. Push it.`,sv(a,i,st))}}
+S([13],`Result: ${st.join(", ")||"(none)"}.`,sv(a,-1,st,`Result: ${st.join(", ")||"(none)"}`))}}
 };
 function lab(o){const m={};for(const[k,i] of Object.entries(o))if(i>=0)m[i]=(m[i]?m[i]+" ":"")+k;return m}
 function ar(a,m={},h=[],g=[],info=""){return `<div style="display:flex;gap:4px;overflow-x:auto;padding-bottom:6px">${a.map((v,i)=>cell(v,i,(g.includes(i)?"res ":"")+(h.includes(i)?"mid":""),m[i]||"")).join("")}</div>${info?`<p class="note" style="margin-top:8px"><b>${info}</b></p>`:""}`}
